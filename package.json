@@ -1,0 +1,71 @@
+{
+  "name": "jira-branch-generator",
+  "version": "1.0.0",
+  "description": "Desktop app that generates Bitbucket branch names from Jira links",
+  "main": "main.js",
+  "scripts": {
+    "clean": "rimraf release dist",
+    "build:react": "webpack --mode production",
+    "build:electron": "electron-builder --win --x64",
+    "dist": "npm run clean && npm run build:react && npm run build:electron",
+    "start": "concurrently \"npm:react-start\" \"npm:electron-start\"",
+    "react-dev": "webpack --watch --mode development",
+    "electron-start": "wait-on dist/index.html && electron .",
+    "electron-dev": "wait-on dist/index.html && electron .",
+    "build": "webpack --mode production"
+  },
+  "build": {
+    "appId": "com.rifatcholakov.jirabranchgenerator",
+    "productName": "Jira Branch Generator",
+    "asar": true,
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "main.js",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "public/assets/app-icon.ico"
+    },
+    "mac": {
+      "icon": "public/assets/app-icon.icns"
+    },
+    "linux": {
+      "icon": "public/assets/app-icon.png"
+    }
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.25.0",
+    "@babel/preset-env": "^7.25.0",
+    "@babel/preset-react": "^7.25.0",
+    "babel-loader": "^9.1.3",
+    "concurrently": "^8.2.2",
+    "electron": "^32.0.1",
+    "electron-builder": "^25.0.0",
+    "html-webpack-plugin": "^5.6.0",
+    "rimraf": "^6.1.0",
+    "wait-on": "^7.2.0",
+    "webpack": "^5.92.0",
+    "webpack-cli": "^5.1.4"
+  }
+}

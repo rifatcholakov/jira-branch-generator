@@ -1,0 +1,55 @@
+# Node modules
+node_modules/
+
+# Build outputs
+dist/
+release/
+out/
+build/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE files
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# Electron Builder cache
+electron-builder-cache/
+*.exe
+*.app
+*.dmg
+*.deb
+*.rpm
+
+# Optional: Mac / Windows hidden files
+*.swp
+*.DS_Store
+desktop.ini
+
+# Temporary files
+tmp/
+temp/
+
+# Coverage
+coverage/
+
+# Others
+*.log
+*.bak
+*.orig
